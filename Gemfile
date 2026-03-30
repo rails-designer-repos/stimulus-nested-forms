@@ -32,6 +32,7 @@ gem "solid_cable"
 gem "bootsnap", require: false
 
 gem "mata" # SSE-based hot reloading middleware with DOM morphing
+gem "positioning"
 
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]

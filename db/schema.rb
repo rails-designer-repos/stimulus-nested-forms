@@ -14,8 +14,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_30_120000) do
   create_table "questions", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
+    t.integer "position", null: false
     t.integer "survey_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["survey_id", "position"], name: "index_questions_on_survey_id_and_position", unique: true
     t.index ["survey_id"], name: "index_questions_on_survey_id"
   end
 

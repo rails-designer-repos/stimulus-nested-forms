@@ -1,7 +1,12 @@
 <h1><%= @survey.name %></h1>
 
-<% @survey.questions.each do |question| %>
-  <p><%= question.content %></p>
-<% end %>
-
+<%= link_to "Edit", edit_survey_path(@survey) %>
 <%= link_to "Create another survey", new_survey_path %>
+
+<ul>
+  <% @survey.questions.each do |question| %>
+    <li>
+      <%= question.content %>
+    </li>
+  <% end %>
+</ul>

@@ -17,9 +17,23 @@ class SurveysController < ApplicationController
     end
   end
 
+  def edit
+    @survey = Survey.find(params[:id])
+  end
+
+  def update
+    @survey = Survey.find(params[:id])
+
+    if @survey.update(survey_params)
+      redirect_to @survey
+    else
+      render :edit
+    end
+  end
+
   private
 
   def survey_params
-    params.expect(survey: [:name, questions_attributes: [[:content]]])
+    params.expect(survey: [:name, questions_attributes: [[:id, :content, :_destroy]]])
   end
 end

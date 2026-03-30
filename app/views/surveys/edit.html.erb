@@ -1,0 +1,44 @@
+<h1>Edit Survey</h1>
+
+<%= form_with model: @survey, data: {controller: "nested-fields"} do |form| %>
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <ul data-nested-fields-target="fields" data-controller="sortable" data-sortable-endpoint-value="<%= reposition_questions_path %>" data-sortable-multi-draggable-value="true">
+    <%= form.fields_for :questions do |question_form| %>
+      <li data-sortable-id-value="<%= question_form.object.id %>">
+        <%= question_form.hidden_field :_destroy %>
+
+        <%= question_form.label :content, "Question" %>
+        <%= question_form.text_area :content %>
+
+        <%= button_tag "Remove", type: :button, data: { action: "nested-fields#remove" } %>
+      </li>
+    <% end %>
+  </ul>
+
+  <div>
+    <%= button_tag "Add Question", type: :button, data: {action: "nested-fields#append"} %>
+
+    <template data-nested-fields-target="template">
+      <li data-sortable-id-value="__INDEX__">
+        <%= hidden_field_tag "survey[questions_attributes][__INDEX__][_destroy]", "0" %>
+
+        <%= form.label :content, "Question" %>
+        <%= text_area_tag "survey[questions_attributes][__INDEX__][content]" %>
+
+        <%= button_tag "Remove", type: :button, data: { action: "nested-fields#remove" } %>
+      </li>
+    </template>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
+
+<style>
+  .selected { outline: 2px solid #ccc; }
+</style>
