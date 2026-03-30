@@ -1,3 +1,5 @@
 Rails.application.routes.draw do
-  root to: "pages#show"
+  resources :surveys, only: %w[show new create]
+
+  root to: "surveys#new"
 end

@@ -1,0 +1,27 @@
+<h1>New Survey</h1>
+
+<%= form_with model: @survey, scope: :survey, data: {controller: "nested-fields"} do |form| %>
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div data-nested-fields-target="fields"></div>
+
+  <div>
+    <%= button_tag "Add Question", type: :button, data: {action: "nested-fields#append"} %>
+
+    <template data-nested-fields-target="template">
+      <%= fields_for 'survey[questions_attributes][]', Question.new, index: "__INDEX__" do |f| %>
+        <div>
+          <%= f.label :content, "Question" %>
+          <%= f.text_area :content %>
+        </div>
+      <% end %>
+    </template>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
